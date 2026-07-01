@@ -1,15 +1,17 @@
 image: python:3.13
 
+.pip_install:
+  before_script:
+    - pip install flake8 pytest setuptools wheel build
 
 stages:
   - tests
   - build
 
-
 lint_job:
   stage: tests
+  extends: .pip_install
   script:
-    - pip install flake8
     - flake8 hello tests > flake8-report.txt
   artifacts:
     when: always
@@ -18,8 +20,8 @@ lint_job:
 
 tests_job:
   stage: tests
+  extends: .pip_install
   script:
-    - pip install pytest
     - pytest . --junitxml=report.xml
   artifacts:
     when: always
@@ -30,8 +32,8 @@ tests_job:
 
 build_job:
   stage: build
+  extends: .pip_install
   script:
-    - pip install setuptools wheel build
     - python -m build --sdist --wheel
     - ls -lh dist
   artifacts:
