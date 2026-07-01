@@ -2,11 +2,27 @@ image: python:3.13
 
 
 stages:
-  - lint
+  - tests
 
 
 lint_job:
-  stage: lint
+  stage: tests
   script:
     - pip install flake8
-    - flake8 hello tests
+    - flake8 hello tests > flake8-report.txt
+  artifacts:
+    when: always
+    paths:
+      - flake8-report.txt
+
+tests_job:
+  stage: tests
+  script:
+    - pip install pytest
+    - pytest . --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+    paths:
+      - report.xml 
