@@ -3,6 +3,7 @@ image: python:3.13
 
 stages:
   - tests
+  - build
 
 
 lint_job:
@@ -26,3 +27,13 @@ tests_job:
       junit: report.xml
     paths:
       - report.xml 
+
+build_job:
+  stage: build
+  script:
+    - pip install setuptools wheel build
+    - python -m build --sdist --wheel
+    - ls -lh dist
+  artifacts:
+    paths:
+      - dist/
